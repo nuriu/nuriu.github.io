@@ -25,7 +25,11 @@ const legal = [
 <BaseLayout
 	title="Numera — Countdowns and counters"
 	description="See how much time is left until a big day, or how long it's been since one. Numera for iPhone and iPad, coming soon to Android."
+	image="/assets/numera-og.png"
 >
+	<!-- Safari on iPhone and iPad offers the app above the page. -->
+	<meta slot="head" name="apple-itunes-app" content="app-id=6790118650" />
+
 	<section class="relative overflow-hidden pt-40 pb-24">
 		<div class="liquid-blur w-[500px] h-[500px] bg-primary top-[-100px] right-[-100px] rounded-full"></div>
 		<div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
@@ -39,7 +43,7 @@ const legal = [
 					Count down to a trip, a birthday or an exam. Or count up from the day it all started.
 				</p>
 				<a href={appStore.us} data-turkish-store={appStore.tr} class="btn-primary w-fit">Get it on the App Store</a>
-				<p class="text-white/60 text-sm mt-5">For iPhone and iPad. Coming soon to Android.</p>
+				<p class="text-white/60 text-sm mt-5">For iPhone and iPad with iOS or iPadOS 26 or later. Coming soon to Android.</p>
 			</div>
 			<div data-reveal>
 				<img
@@ -79,7 +83,7 @@ const legal = [
 			<div class="h-[360px]">
 				<img
 					src="/assets/numera-holidays.png"
-					alt="Upcoming US federal holidays listed in Numera"
+					alt="A new holiday counter in Numera, with Good Friday as the next UK bank holiday"
 					width="1206"
 					height="2495"
 					loading="lazy"

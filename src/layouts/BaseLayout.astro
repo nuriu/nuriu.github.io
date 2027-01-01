@@ -7,9 +7,12 @@ import '../styles/global.css';
 interface Props {
 	title: string;
 	description?: string;
+	/** Path under public/ of the 1200 × 630 picture shown when a link is shared. */
+	image?: string;
 }
 
-const { title, description = "Nuri Uzunoğlu - Software Engineer | Mobile Application Enthusiast" } = Astro.props;
+const { title, description = "Nuri Uzunoğlu - Software Engineer | Mobile Application Enthusiast", image } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -21,6 +24,14 @@ const { title, description = "Nuri Uzunoğlu - Software Engineer | Mobile Applic
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<link rel="canonical" href={url} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={url} />
+		{image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+		<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+		<slot name="head" />
 		<ClientRouter />
 	</head>
 	<body class="antialiased">

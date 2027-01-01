@@ -7,7 +7,7 @@ A sophisticated, high-performance portfolio showcasing sleek digital tools built
 - **Framework**: [Astro 5](https://astro.build/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) (with custom glassmorphism utilities)
 - **Content**: [MDX](https://mdxjs.com/) for product data and collections
-- **Typography**: Inter & Outfit (Google Fonts)
+- **Typography**: Inter & Outfit, served from this site (Fontsource)
 - **Icons**: Lucide-inspired SVG components
 
 ## 🛠️ Project Structure
