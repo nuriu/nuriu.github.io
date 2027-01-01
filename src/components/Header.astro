@@ -28,8 +28,27 @@ const navLinks = [
       ))}
     </ul>
 
-    <a href="/get-in-touch" class="btn-primary py-2 px-5 text-sm">
-      Get in touch
-    </a>
+    <div class="flex items-center gap-2">
+      <a href="/get-in-touch" class="btn-primary py-2 px-5 text-sm">
+        Get in touch
+      </a>
+
+      <!-- The links above are hidden on a phone. The header is replaced on navigation, which closes the menu. -->
+      <details class="md:hidden group/menu">
+        <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-2 text-white/80" aria-label="Menu">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="group-open/menu:hidden" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="hidden group-open/menu:block" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </summary>
+        <ul class="absolute left-0 right-0 top-full mt-2 rounded-3xl border border-border bg-neutral-900 shadow-glass py-2">
+          {navLinks.map(link => (
+            <li>
+              <a href={link.href} class="block px-6 py-3 font-medium text-white/80 hover:text-white">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
   </nav>
 </header>

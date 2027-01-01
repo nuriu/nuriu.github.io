@@ -9,6 +9,17 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://nuriu.dev',
+  markdown: {
+    shikiConfig: {
+      // Hexo code fences name the file after the language: ``` java Main.java
+      transformers: [{
+        pre(node) {
+          const file = this.options.meta?.__raw;
+          if (file) node.properties['data-file'] = file;
+        },
+      }],
+    },
+  },
   vite: {
     plugins: [tailwindcss()]
   },

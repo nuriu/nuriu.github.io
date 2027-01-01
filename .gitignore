@@ -25,3 +25,5 @@ pnpm-debug.log*
 .agents/skills
 .codex/skills
 .claude/skills
+# local specs and notes
+.scratch/

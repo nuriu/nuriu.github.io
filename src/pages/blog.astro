@@ -1,15 +1,79 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getPosts, postPath, type Post } from '../lib/blog';
+
+const posts = await getPosts();
+const categories = [...new Set(posts.map((post) => post.data.categories[0]))].sort((a, b) => a.localeCompare(b, 'tr'));
+const years = new Map<number, Post[]>();
+for (const post of posts) {
+	const year = post.data.date.getUTCFullYear();
+	years.set(year, [...(years.get(year) ?? []), post]);
+}
 ---
 
-<BaseLayout title="Blog — Nuri Uzunoğlu">
-	<section class="min-h-screen flex items-center justify-center pt-24">
-		<div class="text-center px-6">
-			<h1 class="text-7xl md:text-9xl font-bold mb-8">Blog.</h1>
-			<p class="text-white/40 text-xl max-w-lg mx-auto leading-relaxed">
-				Thoughts on design engineering, code, and digital tools.
-			</p>
-			<a href="/" class="btn-primary inline-flex mt-12">Return Home</a>
+<BaseLayout title="Blog — Nuri Uzunoğlu" description="Programming articles in Turkish by Nuri Uzunoğlu.">
+	<link slot="head" rel="alternate" type="application/rss+xml" title="Nuri Uzunoğlu — Blog" href="/rss.xml" />
+	<section class="min-h-screen max-w-3xl mx-auto px-6 pt-36 pb-24">
+		<h1 class="text-6xl md:text-8xl font-bold mb-6">Blog.</h1>
+		<p class="text-white/40 text-lg leading-relaxed">
+			Programming articles, written in Turkish. <a href="/rss.xml" class="underline hover:text-white" data-astro-reload>RSS</a>
+		</p>
+
+		<div class="flex flex-wrap gap-2 mt-10" lang="tr">
+			<button type="button" class="filter" data-filter="" aria-pressed="true">Tümü</button>
+			{categories.map((category) => (
+				<button type="button" class="filter" data-filter={category} aria-pressed="false">{category}</button>
+			))}
 		</div>
+
+		{[...years].map(([year, list]) => (
+			<div class="mt-14" data-year lang="tr">
+				<h2 class="text-2xl font-bold text-white/30 mb-2">{year}</h2>
+				<ul>
+					{list.map((post) => (
+						<li class="border-b border-border" data-category={post.data.categories[0]}>
+							<a href={postPath(post)} class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6 py-4 group">
+								<span class="text-white/80 group-hover:text-primary transition-colors">{post.data.title}</span>
+								<time class="text-sm text-white/30 shrink-0" datetime={post.data.date.toISOString().slice(0, 10)}>
+									{formatDate(post.data.date, { day: 'numeric', month: 'long' })}
+								</time>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		))}
 	</section>
 </BaseLayout>
+
+<style>
+	.filter {
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		padding: 0.35rem 0.9rem;
+		font-size: 0.85rem;
+		color: rgb(255 255 255 / 0.6);
+		cursor: pointer;
+	}
+	.filter[aria-pressed='true'] {
+		background: #fff;
+		color: #000;
+	}
+</style>
+
+<script>
+	// astro:page-load also runs after a view transition, when the buttons are new elements.
+	document.addEventListener('astro:page-load', () => {
+		const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+		buttons.forEach((button) => button.addEventListener('click', () => {
+			const category = button.dataset.filter;
+			buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+			document.querySelectorAll<HTMLElement>('[data-category]').forEach((item) => {
+				item.hidden = !!category && item.dataset.category !== category;
+			});
+			document.querySelectorAll<HTMLElement>('[data-year]').forEach((year) => {
+				year.hidden = !year.querySelector('li:not([hidden])');
+			});
+		}));
+	});
+</script>

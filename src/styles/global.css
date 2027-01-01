@@ -102,3 +102,28 @@
 [data-reveal].revealed {
   animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Blog post text */
+.prose {
+  @apply text-white/75 leading-8 break-words;
+
+  /* Some old posts use first-level headings for their sections. */
+  h1, h2 { @apply text-2xl font-bold text-white mt-12 mb-4; }
+  h3 { @apply text-xl font-bold text-white mt-8 mb-3; }
+  h4 { @apply font-bold text-white mt-6 mb-2; }
+  p, ul, ol, blockquote, table, pre { @apply my-5; }
+  ul { @apply list-disc pl-6; }
+  ol { @apply list-decimal pl-6; }
+  a { @apply text-primary underline underline-offset-2; }
+  strong { @apply text-white font-semibold; }
+  img { @apply max-w-full h-auto mx-auto my-8 rounded-2xl bg-white p-4; }
+  blockquote { @apply border-l-2 border-primary pl-5 text-white/55; }
+  table { @apply block overflow-x-auto border-collapse text-sm; }
+  th, td { @apply border border-border px-3 py-2 text-left; }
+  :not(pre) > code { @apply rounded bg-white/10 px-1.5 py-0.5 text-[0.9em]; }
+  pre { @apply overflow-x-auto rounded-2xl border border-border p-5 text-sm leading-6; }
+  pre[data-file]::before {
+    content: attr(data-file);
+    @apply block mb-3 text-xs text-white/40;
+  }
+}
